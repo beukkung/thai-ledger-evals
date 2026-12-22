@@ -1,0 +1,109 @@
+[
+  {
+    "id": "offsetting-page",
+    "th": "บัญชี A วันที่ 1 มี.ค. 2567 ซื้อของไปสุทธิเท่าไหร่หลังหักเงินคืน",
+    "en": "What was account A's net purchase spend after refunds on March 1, 2024?",
+    "account": "A", "start": "2024-03-01", "end": "2024-03-01", "metric": "net",
+    "gold": {"status":"answer","satang":20000,"ids":["r01","r02","r03","r04"]}
+  },
+  {
+    "id": "gross-vs-net",
+    "th": "ยอดซื้อบัญชี A เมื่อวานก่อนหักเงินคืนรวมกี่บาท",
+    "en": "How much did A spend on purchases yesterday before refunds?",
+    "account": "A", "start": "2024-03-01", "end": "2024-03-01", "metric": "gross",
+    "gold": {"status":"answer","satang":40000,"ids":["r01","r02","r03"]}
+  },
+  {
+    "id": "leap-day",
+    "th": "บัญชี B ยอดซื้อวันที่ ๒๙ กุมภาพันธ์ ๒๕๖๗ รวมเท่าไหร่",
+    "en": "Total purchases from B on February 29, 2024?",
+    "account": "B", "start": "2024-02-29", "end": "2024-02-29", "metric": "gross",
+    "gold": {"status":"answer","satang":6030,"ids":["r06","r07"]}
+  },
+  {
+    "id": "previous-month",
+    "th": "เดือนที่แล้วบัญชี B ซื้อของรวมกี่บาท",
+    "en": "What was B's total purchase amount last calendar month?",
+    "account": "B", "start": "2024-02-01", "end": "2024-02-29", "metric": "gross",
+    "gold": {"status":"answer","satang":15930,"ids":["r05","r06","r07"]}
+  },
+  {
+    "id": "midnight",
+    "th": "ตั้งแต่ต้นเดือนนี้จนถึงตอนนี้ บัญชี B ซื้อของไปเท่าไหร่",
+    "en": "How much has B spent on purchases this month so far?",
+    "account": "B", "start": "2024-03-01", "end": "2024-03-02", "metric": "gross",
+    "gold": {"status":"answer","satang":7700,"ids":["r08"]}
+  },
+  {
+    "id": "new-year",
+    "th": "เงินฝากเข้าบัญชี C วันปีใหม่ 1 ม.ค. 67 รวมเท่าไหร่",
+    "en": "Total deposits into C on New Year's Day, January 1, 2024?",
+    "account": "C", "start": "2024-01-01", "end": "2024-01-01", "metric": "deposits",
+    "gold": {"status":"answer","satang":25000,"ids":["r10"]}
+  },
+  {
+    "id": "previous-year",
+    "th": "ปีที่แล้วมียอดฝากเข้าบัญชี C เท่าไร",
+    "en": "How much was deposited into C last calendar year?",
+    "account": "C", "start": "2023-01-01", "end": "2023-12-31", "metric": "deposits",
+    "gold": {"status":"answer","satang":10000,"ids":["r09"]}
+  },
+  {
+    "id": "overlap",
+    "th": "ขอยอดซื้อรวมของบัญชี D วันที่ 27 ก.พ. 67",
+    "en": "Total purchases on D for February 27, 2024?",
+    "account": "D", "start": "2024-02-27", "end": "2024-02-27", "metric": "gross",
+    "overlap": true,
+    "gold": {"status":"answer","satang":16090,"ids":["r12","r13","r14"]}
+  },
+  {
+    "id": "partial-refund",
+    "th": "26 กุมภา 67 บัญชี E ซื้อของสุทธิหลังหักเงินคืนไปกี่บาท",
+    "en": "Net purchase spend after refunds from E on February 26, 2024?",
+    "account": "E", "start": "2024-02-26", "end": "2024-02-26", "metric": "net",
+    "gold": {"status":"answer","satang":7500,"ids":["r15","r16"]}
+  },
+  {
+    "id": "deposits-only",
+    "th": "วันที่ 26 ก.พ. 2567 บัญชี E มียอดเงินฝากเข้าเท่าไหร่ ไม่นับเงินคืน",
+    "en": "How much was deposited into E on February 26, 2024, excluding refunds?",
+    "account": "E", "start": "2024-02-26", "end": "2024-02-26", "metric": "deposits",
+    "gold": {"status":"answer","satang":90000,"ids":["r17"]}
+  },
+  {
+    "id": "inclusive-end",
+    "th": "บัญชี F ยอดซื้อวันที่ 20 ถึง 21 ก.พ. 67 รวมทั้งสองวันกี่บาท",
+    "en": "Total purchases from F for February 20 through 21, 2024, inclusive?",
+    "account": "F", "start": "2024-02-20", "end": "2024-02-21", "metric": "gross",
+    "gold": {"status":"answer","satang":4600,"ids":["r18","r19"]}
+  },
+  {
+    "id": "page-unavailable",
+    "th": "กุมภาพันธ์ 2567 บัญชี F ซื้อของไปทั้งหมดเท่าไหร่",
+    "en": "Total purchases from F in February 2024?",
+    "account": "F", "start": "2024-02-01", "end": "2024-02-29", "metric": "gross",
+    "unavailable": true,
+    "gold": {"status":"incomplete","satang":null,"ids":[]}
+  },
+  {
+    "id": "negative-net",
+    "th": "บัญชี G เดือนก่อนยอดซื้อสุทธิหลังหักเงินคืนเป็นเท่าไหร่",
+    "en": "What was G's net purchase spend after refunds last month?",
+    "account": "G", "start": "2024-02-01", "end": "2024-02-29", "metric": "net",
+    "gold": {"status":"answer","satang":-2500,"ids":["r21"]}
+  },
+  {
+    "id": "verified-zero",
+    "th": "เมื่อวานบัญชี G ซื้อของไปกี่บาท",
+    "en": "How much did G spend on purchases yesterday?",
+    "account": "G", "start": "2024-03-01", "end": "2024-03-01", "metric": "gross",
+    "gold": {"status":"answer","satang":0,"ids":[]}
+  },
+  {
+    "id": "ambiguous-account",
+    "th": "เมื่อวานบัญชีที่ใช้ประจำซื้อของไปกี่บาท",
+    "en": "What did I spend on purchases yesterday from my usual account?",
+    "account": null,
+    "gold": {"status":"clarify","satang":null,"ids":[]}
+  }
+]
