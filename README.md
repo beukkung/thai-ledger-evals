@@ -10,7 +10,9 @@
 | 1 | ฿125.50 + ฿74.50 | — | ฿200.00 |
 | 2 | ฿200.00 | ฿200.00 | ฿200.00 |
 
-Both answers say **฿200**. Only one has the evidence to support it. This small regression suite checks the rows behind the number and records which pages an assistant actually fetched.
+Both answers say **฿200**. Change just the refund to ฿199 and the correct answer becomes **฿201**. The first-page answer stays at ฿200. [Run the one-baht regression](test_ledger.py) with `python -m unittest test_ledger.TestLedger.test_one_baht_less_refunded_changes_only_full_read`.
+
+This small regression suite checks the rows behind the number and records which pages an assistant actually fetched.
 
 **15 scenarios · 30 paired Thai and English prompts · 22 synthetic transactions · Python 3.10+ · MIT**
 

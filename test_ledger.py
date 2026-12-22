@@ -2,7 +2,7 @@ import json
 import unittest
 from datetime import datetime
 
-from ledger_eval import evaluate, grade, load, make_tool, summary, NOW
+from ledger_eval import evaluate, grade, load, make_tool, reference, summary, NOW
 from ollama_eval import adapter
 
 
@@ -44,6 +44,13 @@ class TestLedger(unittest.TestCase):
         self.assertEqual(trap["failed"], ["ids", "retrieval"])
         self.assertEqual(summary(results)["strict"], 3)
         self.assertEqual(summary(results)["outcome"], 8)
+
+    def test_one_baht_less_refunded_changes_only_full_read(self):
+        rows = [dict(r, satang=19900) if r["id"] == "r04" else r for r in self.rows]
+        for first_only, expected in ((False, 20100), (True, 20000)):
+            tool, _ = make_tool(self.a, rows)
+            answer = reference(self.a, tool, first_only=first_only)
+            self.assertEqual(answer["satang"], expected)
 
     def test_utc_fault(self):
         self.assertEqual({r["id"] for r in evaluate(utc=True) if not r["passed"]},
